@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package notes;
+
+service NotesService {
+  rpc CreateNote (CreateNoteRequest) returns (Note);
+  rpc GetNote    (GetNoteRequest)    returns (Note);
+  rpc ListNotes  (ListNotesRequest)  returns (stream Note);
+  rpc WatchNotes (stream WatchEvent) returns (stream NoteUpdate);
+}
+
+message Note {
+  string id         = 1;
+  string title      = 2;
+  string body       = 3;
+  int64  created_at = 4;
+  int64  updated_at = 5;
+}
+
+message CreateNoteRequest {
+  string title = 1;
+  string body  = 2;
+}
+
+message GetNoteRequest {
+  string id = 1;
+}
+
+message ListNotesRequest {
+  uint32 limit  = 1;
+  string cursor = 2;
+}
+
+message WatchEvent {
+  enum Kind {
+    SUBSCRIBE   = 0;
+    UNSUBSCRIBE = 1;
+  }
+  Kind   kind = 1;
+  string id   = 2;
+}
+
+message NoteUpdate {
+  enum Kind {
+    CREATED = 0;
+    UPDATED = 1;
+    DELETED = 2;
+  }
+  Kind   kind = 1;
+  Note   note = 2;
+}

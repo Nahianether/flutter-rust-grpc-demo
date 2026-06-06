@@ -1,0 +1,3 @@
+# Generated protobuf/gRPC Dart code goes here.
+# Run:
+#   protoc --dart_out=grpc:client/lib/generated proto/notes.proto -I proto

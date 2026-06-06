@@ -1,0 +1,22 @@
+[package]
+name = "notes-server"
+version = "0.1.0"
+edition = "2021"
+authors = ["Nahianether"]
+license = "MIT"
+description = "Rust gRPC server demonstrating Flutter <-> Rust integration over gRPC"
+
+[dependencies]
+tonic = "0.12"
+prost = "0.13"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tokio-stream = "0.1"
+futures = "0.3"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[build-dependencies]
+tonic-build = "0.12"
+protoc-bin-vendored = "3"

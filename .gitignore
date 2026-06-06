@@ -1,0 +1,20 @@
+# Rust
+server/target/
+
+# Flutter / Dart
+client/.dart_tool/
+client/.flutter-plugins
+client/.flutter-plugins-dependencies
+client/.packages
+client/build/
+client/.idea/
+client/android/.gradle/
+client/ios/Pods/
+client/ios/.symlinks/
+client/macos/Pods/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
